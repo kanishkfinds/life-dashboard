@@ -234,6 +234,8 @@ dialog{scrollbar-color:var(--line) transparent}
 @media(min-width:1650px){main{max-width:1800px}}
 @media(prefers-reduced-motion:reduce){.pane:after{display:none}}
 /* Quiet Today keeps the existing palette, with a still background and one task in view. */
+aside:before{inset:0}
+aside{overflow-x:hidden;scrollbar-width:thin}
 body.quiet{min-width:0;--muted:#f3eaf9df}
 body.quiet.light{--muted:#544760}
 .quiet #silk{transform:none;transition:none}
@@ -273,7 +275,7 @@ body.quiet.light{--muted:#544760}
 .quiet summary{padding:.85rem 0;color:var(--muted)}
 .quiet .empty{margin:1.6rem auto;max-width:18rem;text-align:center;line-height:1.6;color:var(--muted)}
 .quiet .actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
-.quiet .only{max-width:49rem;margin:0 auto}
+.quiet .only{max-width:49rem;margin:0 auto;align-items:stretch}
 .quiet .only>.plan{display:none}
 .quiet .only .scene{min-height:10rem}
 .quiet .toast{width:max-content;max-width:92vw;overflow-wrap:anywhere}
@@ -293,6 +295,7 @@ body.quiet.light{--muted:#544760}
  .quiet aside{margin:.7rem;scrollbar-width:thin}.quiet .nav{padding:.65rem .9rem}
  .quiet .nav i{display:none}
  .quiet main{padding-inline:.85rem}.quiet .scene h2{max-width:88%}
+ .quiet .scene:before{background:linear-gradient(90deg,#291932f5,#321e39aa 75%,#321e3940)}
  .quiet .scene{min-height:10rem}.quiet .pill{padding-inline:.86rem}
  .quiet input{font-size:16px}.quiet dialog .duo{grid-template-columns:1fr}
 }
@@ -468,7 +471,7 @@ function timerText(t){
 setInterval(()=>{
  const clock=$('#softTimer');
  if(!clock)return;
- const t=daily().tasks.find(x=>x.id===daily().chosen);
+ const r=daily(),t=r.tasks.find(x=>x.id===r.chosen);
  if(t?.until && t.until<=Date.now() && !clock.dataset.elapsed){
   clock.dataset.elapsed='yes';clock.innerHTML=timerText(t)
  }
@@ -501,7 +504,7 @@ function clearFocus(r){
 }
 function quietAction(a,b,c,r){
  const task=r.tasks.find(t=>t.id===b);
- if(a==='view'){S.view=b;render();save();scrollTo(0,0);return}
+ if(a==='view'){S.view=b;render();save();$('.views [aria-pressed=true]')?.focus();scrollTo(0,0);return}
  if(a==='inbox'){folder='Inbox';go('Notes');return}
  if(a==='earlier'){
   const list=Object.keys(S.days).filter(d=>d<day).sort().reverse().map(d=>
@@ -589,11 +592,18 @@ function widget(k){
  case 15:return box('star',habits(k),circ('custom','plus','Create habit','round'));
  }
 }
+// Keep unfinished input in this tab only, scoped to the displayed day.
+const drafts=new Map(),entryForms=['quick','capture','literal'];
+let renderedDay;
 function render(){
- const drafts=['quick','capture','literal'].map(id=>[id,$('#'+id+' input')?.value]);
+ for(const id of entryForms){
+  const input=$('#'+id+' input'),k=renderedDay+id;
+  if(input){if(input.value)drafts.set(k,input.value);else drafts.delete(k)}
+ }
+ renderedDay=day;
  serial=0;theme();document.body.classList.toggle('quiet',page==='Today'&&S.view!=='Widgets');$('aside').innerHTML=nav();
  main.innerHTML=({'Today':dashboard,'My week':()=>planner(),'Notes':()=>notes(),'Edit':()=>edit(),'Coaches':()=>coachPage(),'Goals':()=>goals(),'Me':()=>me()})[page]();
- for(const [id,value] of drafts){const input=$('#'+id+' input');if(value&&input)input.value=value}
+ for(const id of entryForms){const input=$('#'+id+' input');if(input)input.value=drafts.get(day+id)||''}
  updateBreath();
 }
 function updateBreath(){let b=$('.orb');if(!b)return;let n=Math.ceil((breathEnd-Date.now())/1000);b.classList.toggle('breathing',n>0);b.textContent=n>0?(60-n)%8<4?'Inhale':'Exhale':'Tap';$('#btime').textContent=n>0?n+' seconds · tap to stop':breathEnd?'One minute complete':'1 minute · in 4, out 4'}
@@ -773,7 +783,7 @@ function act(action){
  let file=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),el=document.createElement('a');el.download='planner-'+iso()+'.json';el.href=URL.createObjectURL(file);el.click();setTimeout(()=>URL.revokeObjectURL(el.href),3000);return
  }
  if(a==='import')return $('#import').click();
- if(a==='clean')return openBox('Start fresh','<p>This removes all entries, including anything you added. Your appearance settings stay. Export a backup first if you want to keep your entries.</p>'+btn('export','Export backup'),()=>{let l=S.look;S=fresh();S.look=l;day=iso();page='Today';scrollTo(0,0);return 'Planner cleared'},'Clear all entries');
+ if(a==='clean')return openBox('Start fresh','<p>This removes all entries, including anything you added. Your appearance settings stay. Export a backup first if you want to keep your entries.</p>'+btn('export','Export backup'),()=>{let l=S.look;drafts.clear();S=fresh();S.look=l;day=iso();page='Today';scrollTo(0,0);return 'Planner cleared'},'Clear all entries');
  if(a==='lighter')return openBox('Minimum day','<p>Keep the first three open tasks and move later ones to tomorrow. Completed tasks stay where they are.</p>',()=>{let move=r.tasks.filter(t=>!t.done).sort((x,y)=>(x.time||'99').localeCompare(y.time||'99')).slice(3);if(move.some(t=>t.id===r.chosen))clearFocus(r);daily(shift(day,1)).tasks.push(...move);r.tasks=r.tasks.filter(t=>!move.includes(t));return move.length+' moved to tomorrow'},'Confirm');
  if(a==='date'){if(!i)calendar=iso();else if(month){let d=dt(calendar.slice(0,8)+'01');d.setMonth(d.getMonth()+i);calendar=iso(d)}else calendar=shift(calendar,7*i);render();return}
  if(a==='calmode'){month=b==='month';render();return}
@@ -818,9 +828,10 @@ document.addEventListener('submit',e=>{
    S.notes.unshift({id:uid(),name,cat:'Inbox'});save();toast('Saved to Notes · Inbox',true);input.focus();return
   }
   const r=daily(),id=uid();
-  if(!r.tasks.some(t=>!t.done)||r.resting){clearFocus(r);r.chosen=id}
+  const first=!r.tasks.some(t=>!t.done)||r.resting;
+  if(first){clearFocus(r);r.chosen=id}
   r.tasks.push({id,name,time:'',cat:0,done:false});showWidget('Quick tasks');
-  refresh('Task added');$('#currentTask')?.focus({preventScroll:true});return
+  refresh('Task added');$(first?'#currentTask':'#literal input')?.focus({preventScroll:true});return
  }
  if(!modalHandler)return;
  for(let x of e.target.querySelectorAll('[required]'))if(!x.value.trim()){x.focus();return}
@@ -864,7 +875,7 @@ function validBackup(s){
 }
 $('#import').onchange=async e=>{
  let file=e.target.files[0];if(!file)return;
- try{let data=JSON.parse(await file.text());if(!validBackup(data))throw Error();openBox('Restore backup','<p>This replaces all planner entries and appearance settings on this browser.</p>',()=>{S=data;day=calendar=iso();page='Today';return 'Restored backup'},'Restore')}catch{toast('Invalid backup. Choose a planner JSON export.')}e.target.value=''
+ try{let data=JSON.parse(await file.text());if(!validBackup(data))throw Error();openBox('Restore backup','<p>This replaces all planner entries and appearance settings on this browser.</p>',()=>{drafts.clear();S=data;day=calendar=iso();page='Today';return 'Restored backup'},'Restore')}catch{toast('Invalid backup. Choose a planner JSON export.')}e.target.value=''
 };
 render();save();
 </script>
