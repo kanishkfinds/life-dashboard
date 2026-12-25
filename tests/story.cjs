@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html','utf8');
-const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1]);
+const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
 function boot(value) {
   function node(){
     return {classList:{toggle(){},contains(){return false}},dataset:{},style:{setProperty(){}},
