@@ -19,7 +19,7 @@ aside{overflow-x:hidden;scrollbar-width:thin}
 .cell-0,.cell-1{top:0}.cell-2,.cell-3{bottom:0}
 /* The second exposure only changes the arms and dough. Keep the face
    and the background still, even when the paws are moving. */
-.second-paw{opacity:0;mask-image:radial-gradient(ellipse 17% 18% at 75% 33%,black 75%,transparent 100%)}
+.second-paw{opacity:0;mask-image:radial-gradient(ellipse 17% 18% at 75% 33%,black 80%,transparent 100%),radial-gradient(ellipse 7.5% 10% at 83.8% 21.5%,black 76%,transparent 100%)}
 .kneading:not(.still) .second-paw{animation:biscuits 1.7s steps(1,end) infinite!important}
 @keyframes biscuits{50%{opacity:1}}
 .story-nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
