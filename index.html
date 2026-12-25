@@ -234,7 +234,7 @@ dialog{scrollbar-color:var(--line) transparent}
 @media(min-width:1650px){main{max-width:1800px}}
 @media(prefers-reduced-motion:reduce){.pane:after{display:none}}
 /* Quiet Today keeps the existing palette, with a still background and one task in view. */
-aside:before{inset:0}
+aside:before,dialog:before{inset:0}
 aside{overflow-x:hidden;scrollbar-width:thin}
 body.quiet{min-width:0;--muted:#f3eaf9df}
 body.quiet.light{--muted:#544760}
@@ -275,8 +275,8 @@ body.quiet.light{--muted:#544760}
 .quiet summary{padding:.85rem 0;color:var(--muted)}
 .quiet .empty{margin:1.6rem auto;max-width:18rem;text-align:center;line-height:1.6;color:var(--muted)}
 .quiet .actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
-.quiet .only{max-width:49rem;margin:0 auto;align-items:stretch}
-.quiet .only>.plan{display:none}
+.quiet .only{max-width:49rem;margin:0 auto;display:block}
+
 .quiet .only .scene{min-height:10rem}
 .quiet .toast{width:max-content;max-width:92vw;overflow-wrap:anywhere}
 .quiet:has(dialog[open]) .toast{display:none}
@@ -292,7 +292,7 @@ body.quiet.light{--muted:#544760}
  .quiet .head{flex-wrap:wrap;gap:.8rem;margin:1rem 0}
  .quiet .head .title{flex:1 1 50%}.quiet .views{order:3;width:100%}
  .quiet .views button{flex:1;text-align:center}
- .quiet aside{margin:.7rem;scrollbar-width:thin}.quiet .nav{padding:.65rem .9rem}
+ .quiet aside{margin:.7rem;flex-wrap:wrap;justify-content:center;gap:.15rem;border-radius:1.55rem}.quiet .nav{padding:.62rem .77rem;font-size:.94rem}
  .quiet .nav i{display:none}
  .quiet main{padding-inline:.85rem}.quiet .scene h2{max-width:88%}
  .quiet .scene:before{background:linear-gradient(90deg,#291932f5,#321e39aa 75%,#321e3940)}
@@ -496,7 +496,7 @@ function quietToday(){
   '<p class="subtitle">Jot down a thought without switching tasks.</p>'+
   '<form id="capture"><input aria-label="Thought for later" required maxlength="1000" placeholder="e.g. Ask about Friday"><button class="pill">'+icon('Notes')+' Save</button></form>');
  return header(day===iso()?'Today':fmt(day,{weekday:'long'}),fmt(day),viewSwitch())+
-  '<div class="desk '+(working?'only stack':'')+'"><div class="stack">'+quietCard(current,finished)+note+'</div>'+plan+'</div>'
+  '<div class="desk '+(working?'only':'')+'"><div class="stack">'+quietCard(current,finished)+note+'</div>'+plan+'</div>'
 }
 function clearFocus(r){
  for(const t of r.tasks){delete t.phase;delete t.until}
