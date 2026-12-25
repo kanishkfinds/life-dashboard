@@ -1,29 +1,36 @@
-# Life Dashboard
+# Popi Planner
 
-[Open the planner](https://kanishkfinds.github.io/life-dashboard/)
+[Open Popi Planner](https://kanishkfinds.github.io/life-dashboard/)
 
-A desktop planner for tasks, schedules, notes, habits and goals. This independent recreation is inspired by Yanny Planner. You can also download `index.html` and open it directly. No build step or account is required.
+Popi is a fluffy ginger kitten with ADHD. She wants to make a nest for her knitted star. She could use some company getting started.
 
-## Start with one task
+## Work with Popi
 
-**Today → Quiet** opens by default. Type a task and press Enter, or use **Schedule** to give it a time. Quiet keeps the words you type together, even if they include commas or times. Choose a task from the day plan to bring it to the front.
+ADHD mode opens by default. Enter one task, then choose **Start together**. Popi fluffs her blanket and brings her star while you work. Her pictures change quietly, with no countdown. A saved task stays open until you mark it done.
 
-- **Break it down** lets you write a small next step and an optional stopping point. For “Prepare slides”, try “Open the draft” and “Stop after a rough outline”.
-- **Start** puts the rest of the list away. A five-minute reminder is optional. It appears on the focus card, makes no sound and never marks a task complete. **Pause & return** cancels it and keeps your place.
-- **Save for later** sends a thought to **Notes → Inbox** without changing the current task. Press Enter or Save to keep it.
-- **Mark done** puts a task under **Completed**. Use **Reopen** there if needed. **Earlier tasks** lets you move one unfinished task from a past day to today without carrying over its scheduled time.
-- **Today → Widgets** brings back the larger dashboard, including quick entry, voice input, rings, streaks and habit tracking. The planner remembers your view. Use **Edit** to arrange widgets.
+- **Tiny step** suggests one small action you can edit. A stopping point is optional. **Step done** leaves the main task open.
+- **I need a hand** offers short replies for distraction, overwhelm or tiredness. You can pause without losing your place.
+- **Task done** finishes the story. You can rest with Popi, add another task or undo completion.
+- **Widgets → My tasks** lets you select, edit, schedule or reopen a task. Adding another task keeps unfinished ones here. Use **Earlier tasks** to bring one over from a past day.
+- **Widgets → All widgets** opens the desktop dashboard with quick entry, habit tracking and progress rings. The menu also contains the calendar, goals, notes, coaches and settings. Choose **ADHD mode** in the sidebar to return to Popi.
 
-## Design notes
+## Your data
 
-The [NIMH overview of adult ADHD](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) describes challenges with planning, distraction and finishing large projects. [Adult ADHD skills training](https://pmc.ncbi.nlm.nih.gov/articles/PMC3874265/) includes dividing work into smaller pieces and recording distractions for later. [Procrastination research](https://pubmed.ncbi.nlm.nih.gov/17201571/) links delay to factors such as task aversion and perceived ability. These findings informed the optional step and inbox.
+The planner runs in the browser without a server account or shared database. Tasks and progress stay in this browser on this device. Emotional replies are temporary. Unsubmitted drafts disappear on reload. **Widgets → Settings & backup → Export backup** saves a JSON copy. Importing replaces the current local entries and appearance. Version 1 backups and the original browser storage key remain supported.
 
-[Compulsive checking and counting](https://www.nimh.nih.gov/health/publications/obsessive-compulsive-disorder-when-unwanted-thoughts-or-repetitive-behaviors-take-over) can be part of OCD. Quiet leaves scores, medals and streaks out of the default view and gives each task a place to stop. These are design choices. Neither the planner nor the five-minute interval has been clinically validated. The planner provides organizational tools and does not diagnose or treat any condition.
+The optional voice input in the widget dashboard may use an online speech service. Popi's responses and suggestions use local rules. The kitten portraits are generated illustrations in a photographic style.
 
-## Data and appearance
+## Running and testing
 
-Entries stay in the current browser on this device. New planners start empty. Existing entries, including any previous samples, remain in place. **Me → Export backup** saves a JSON copy. Export before switching browsers, moving between a local file and GitHub Pages, or clearing entries. Importing a backup replaces the data in the destination browser. Earlier version 1 exports are supported.
+Serve the repository as a static site, or open the local copy of `index.html` with the adjacent `src` and `assets` folders. To make a portable single-file copy, run `node offline.cjs > popi-planner.html`. Different locations may have separate browser storage. Export your data first.
 
-**Me → Look** adjusts the colours and glass effects. Widget quick entry uses local rules. The optional microphone uses browser speech recognition, which may send audio to the browser's speech service. Coach suggestions are preset.
+- `src/story.js` contains the story, task transitions and step suggestions.
+- `src/popi.js` and `src/popi.css` handle the companion screen and the nine portraits in `assets/popi.png`.
+- `src/planner.js` and `src/widgets.css` handle shared data, backups, routing and the widget dashboard.
+- Run `node tests/story.cjs` for the offline state and rendering checks. No dependencies are required.
 
-The embedded Ubuntu Sans font includes its licence in the HTML.
+The embedded Ubuntu Sans font licence is in the HTML.
+
+## Design background
+
+The [NIMH adult ADHD overview](https://www.nimh.nih.gov/health/publications/adhd-what-you-need-to-know) describes challenges with attention and planning. [Adult ADHD skills training](https://pmc.ncbi.nlm.nih.gov/articles/PMC3874265/) includes breaking work into smaller pieces. [Research on procrastination](https://pubmed.ncbi.nlm.nih.gov/17201571/) links delay with factors including task aversion. Scores and streaks stay in the optional dashboard. [Compulsive checking and counting](https://www.nimh.nih.gov/health/publications/obsessive-compulsive-disorder-when-unwanted-thoughts-or-repetitive-behaviors-take-over) can be part of OCD. The story is a design choice. Popi Planner is an organizational tool with no clinical validation.
