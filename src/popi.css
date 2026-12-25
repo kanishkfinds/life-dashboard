@@ -9,27 +9,46 @@ aside{overflow-x:hidden;scrollbar-width:thin}
 .story.pane{padding:0;isolation:isolate;background-color:rgb(var(--shade)/.74)}
 .story.pane:before{z-index:4}
 .light .story.pane{background-color:#fffdf3d9}
-.window-seat{height:clamp(242px,min(31vw,47vh),520px);position:relative;isolation:isolate;overflow:hidden;
- background:radial-gradient(ellipse 40% 45% at 30% 62%,#ffb098,transparent),radial-gradient(ellipse at 74% 5%,#c488da40,transparent 60%),
- linear-gradient(#171b45,#543577 31%,#b06ca1 48%,#f7a18a 65%,#6a5289 86%)}
-.valley,.night-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.station-moon{position:absolute;left:18%;top:17%;height:18%;aspect-ratio:1;border-radius:100%;background:#ffedcd;box-shadow:0 0 3px #fffce9,0 0 27px #ffbd92ac,0 0 82px 26px #ffc18d49}
-.night-stars i{position:absolute;width:2px;height:2px;border-radius:100%;background:#fff9dc;box-shadow:0 0 5px #fff7e5}
-.night-stars i:nth-child(5n){width:9px;height:12px;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 62%,0 50%,38% 38%)}
-.sill{position:absolute;bottom:0;left:0;width:100%;height:9%;border-top:1px solid #ffcfaf88;box-shadow:0 -6px 22px #21153140;background:linear-gradient(180deg,#965878,#4e3657 79%,#261830 82%,#492d48)}
-.kitten{--sheet:url('../assets/popi.png');position:absolute;left:50%;bottom:1.5%;height:94%;max-width:86%;aspect-ratio:1;transform:translateX(-50%);filter:drop-shadow(0 .4rem .6rem #1e0b2970)}
-.kitten:before{content:"";position:absolute;bottom:1%;left:6%;width:88%;height:8%;border-radius:50%;background:#190f2cc9;filter:blur(7px)}
-.kitten i,.kitten.kneading:after{position:absolute;inset:0;background-image:var(--sheet);background-size:300% 200%;background-repeat:no-repeat}
-.kitten.listening i{background-position:50% 0}
-.kitten.looking i{background-position:100% 0}
-.kitten.home i{background-position:100% 100%}
-/* Alternate separately drawn paws. Keep the face steady between exposures. */
-.kitten.kneading i:first-child,.kitten.kneading:after{background-position:0 100%}
-.kitten.kneading i.second-paw{background-position:50% 100%;opacity:0}
-.kitten.kneading:after{content:"";mask-image:linear-gradient(black 0 36%,transparent 45%)}
-.kneading:not(.still) i{animation:biscuits 1.24s steps(1,end) infinite!important}
-.kneading:not(.still) .second-paw{animation-delay:-.62s!important}
-@keyframes biscuits{0%,100%{opacity:1}50%{opacity:0}}
+/* The stage and controls are part of the same glass pane as the planner. */
+.story.pane{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(24rem,1fr);align-items:stretch}
+.window-seat{position:relative;isolation:isolate;overflow:hidden;background:#271b2d;min-height:clamp(365px,33vw,710px)}
+.exposure{position:absolute;inset:0;container-type:size;overflow:hidden}
+.kitten{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,177.78cqh);aspect-ratio:16/9}
+.kitten img{position:absolute;display:block;max-width:none;width:200.9%;height:201.35%;pointer-events:none;user-select:none}
+.cell-0,.cell-2{left:0}.cell-1,.cell-3{right:0}
+.cell-0,.cell-1{top:0}.cell-2,.cell-3{bottom:0}
+/* The second exposure only changes the arms and dough. Keep the face
+   and the background still, even when the paws are moving. */
+.second-paw{opacity:0;mask-image:radial-gradient(ellipse 17% 18% at 75% 33%,black 75%,transparent 100%)}
+.kneading:not(.still) .second-paw{animation:biscuits 1.7s steps(1,end) infinite!important}
+@keyframes biscuits{50%{opacity:1}}
+.story-nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.story-nav .link:last-child{margin-left:auto}
+.story-dots{display:flex;gap:.35rem;align-items:center}
+.story-dots i{width:6px;height:6px;border-radius:50%;background:var(--edge)}
+.story-dots .here{width:17px;border-radius:8px;background:var(--gold)}
+.story .dialogue{min-width:0;align-content:center;grid-template-columns:minmax(0,1fr);gap:1.55rem}
+.story .dialogue .pop-actions{gap:.55rem .85rem}
+.story .dialogue .speaker{margin-bottom:1.2em}
+.story .dialogue .quick{padding:.3rem .3rem .3rem 1rem}
+@media(min-width:901px){
+ .story .dialogue{padding-inline:clamp(20px,2.2vw,44px)}
+ .story .dialogue .quick .pill{padding-inline:1em}
+ .story .dialogue .quick input{font-size:1rem}
+ .story .dialogue .pill{padding-inline:1.12em}
+ .popi .head{margin-bottom:clamp(1rem,4vh,3rem)}
+ .popi main{padding-top:clamp(22px,6vh,86px)}
+}
+@media(max-width:900px){
+ .story.pane{grid-template-columns:minmax(0,1fr)}
+
+ .story .dialogue{gap:1.1rem}
+ .story .dialogue .speaker{margin-bottom:.7rem}
+}
+@media(max-width:540px){
+
+ .story-nav{gap:.6rem}
+}
 .motion-control{position:absolute;bottom:1rem;right:1rem;padding:.65em 1em;background:#241733b8;color:white;border-color:#ffffff55;backdrop-filter:blur(12px);font-size:.85rem}
 .motion-control:hover{background:#211733}
 .dialogue{padding:clamp(22px,2.15vw,38px) clamp(24px,3vw,54px);display:grid;gap:1.25rem;overflow-wrap:anywhere}
@@ -59,7 +78,7 @@ aside{overflow-x:hidden;scrollbar-width:thin}
 .pop-list summary{padding:.8em 0;color:var(--muted)}
 .toast{width:max-content;max-width:92vw;overflow-wrap:anywhere}
 @media(min-width:1000px) and (max-height:750px){
- .window-seat{height:40vh;min-height:215px}
+
  .dialogue{padding-block:1.45rem;gap:1.1rem}
 }
 @media(max-width:1039px){
@@ -90,9 +109,6 @@ aside{overflow-x:hidden;scrollbar-width:thin}
  .grid,.top{grid-template-columns:minmax(0,1fr)}
  .narrow .cell{flex-wrap:wrap}
  .pane.story{border-radius:1.45rem}
- .window-seat{height:clamp(185px,32svh,275px)}
- .station-moon{left:8%;height:14%}
- .kitten{height:min(90%,62vw)}
  .dialogue{padding:1.4rem;gap:1.2rem}
  #popi-title{font-size:1.66rem}
  #spoken{font-size:1.14rem;line-height:1.4}

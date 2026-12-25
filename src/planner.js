@@ -129,7 +129,7 @@ function bringTask(id,d){
  remember();
  if(from.chosen===id)clearFocus(from);
  from.tasks=from.tasks.filter(x=>x!==t);t.time='';r.tasks.push(t);
- S.storyPage=3;PopiStory.select(r,t);reply=null;modal.close();refresh('Moved to today')
+ S.bakeryPage=PopiStory.intro.length;PopiStory.select(r,t);reply=null;modal.close();refresh('Moved to today')
 }
 function dashboard(){
  let quick='<form id="quick" class="quick right">'+icon('spark','1.4rem')+'<input aria-label="Quick entry" placeholder="Tell me what you did or plan…">'+circ('mic','mic','Voice entry','round')+'<button aria-label="Add entry" class="circle primary">'+icon('up','1.32em')+'</button></form>';
@@ -188,7 +188,9 @@ function render(){
  }
  renderedDay=day;
  serial=0;theme();document.body.classList.toggle('popi',page==='Popi');$('aside').innerHTML=nav();
+ const previous=$('.window-seat .exposure:not(.outgoing)');
  main.innerHTML=({'Popi':popiHome,'Today':dashboard,'My week':()=>planner(),'Notes':()=>notes(),'Edit':()=>edit(),'Coaches':()=>coachPage(),'Goals':()=>goals(),'Me':()=>me()})[page]();
+ if(page==='Popi')dissolve(previous);
  for(const id of entryForms){const input=$('#'+id+' input');if(input)input.value=drafts.get(day+id)||''}
  updateBreath();
 }
@@ -268,7 +270,7 @@ function taskForm(d=day,id='',prefill={}){
  for(let j=0;j<count;j++)daily(shift(v.date,j*(count===4?7:1))).tasks.push({...item,id:id||uid(),name:v.name,time:v.time,cat:cats.indexOf(v.cat),done:!!item?.done});
  if(page==='My week')calendar=v.date;
  if(page==='Popi' && v.date===day && !item){
-  S.storyPage=3;PopiStory.select(daily(),daily().tasks.at(-1));reply=null
+  S.bakeryPage=PopiStory.intro.length;PopiStory.select(daily(),daily().tasks.at(-1));reply=null
  }
  if(!v.time)showWidget('Quick tasks');
  return 'Saved for '+fmt(v.date)
@@ -452,13 +454,13 @@ $('#upload').onchange=async e=>{
 };
 function validBackup(s){
  const str=x=>typeof x==='string',num=(x,min=0,max=1e7)=>Number.isInteger(x)&&x>=min&&x<=max,arr=(a,f)=>Array.isArray(a)&&a.every(f),date=x=>str(x)&&/^\d{4}-\d\d-\d\d$/.test(x)&&iso(dt(x))===x,time=x=>str(x)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x),id=x=>str(x)&&/^[a-z0-9]+$/.test(x),named=x=>str(x.name)&&id(x.id);
- if(!s||(s.storyPage!==undefined&&!num(s.storyPage,0,3))||(s.stillPopi!==undefined&&typeof s.stillPopi!=='boolean')||(s.view!==undefined&&!['Quiet','Widgets'].includes(s.view))||s.version!==1||!s.look||!Object.hasOwn(palettes,s.look.theme)||!s.days||Array.isArray(s.days)||typeof s.days!=='object')return false;
+ if(!s||(s.bakeryPage!==undefined&&!num(s.bakeryPage,0,PopiStory.intro.length))||(s.heardMilo!==undefined&&typeof s.heardMilo!=='boolean')||(s.storyPage!==undefined&&!num(s.storyPage,0,3))||(s.stillPopi!==undefined&&typeof s.stillPopi!=='boolean')||(s.view!==undefined&&!['Quiet','Widgets'].includes(s.view))||s.version!==1||!s.look||!Object.hasOwn(palettes,s.look.theme)||!s.days||Array.isArray(s.days)||typeof s.days!=='object')return false;
  let l=s.look;if(l.finish&&!['Mirror','Satin','Halo','Mist'].includes(l.finish))return false;
  if(!num(l.glass,5,95)||!num(l.brightness,40,150)||!num(l.blur,0,56)||!num(l.dimming,0,90)||l.accent&&!/^#[0-9a-f]{6}$/i.test(l.accent)||l.photo&&!/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(l.photo))return false;
  if(!num(s.waterGoal,1,40)||!num(s.readGoal,1,2000)||!num(s.stepGoal,1,200000)||!str(s.weekly)||!arr(s.order,x=>widgets.includes(x))||s.order.length!==widgets.length||new Set(s.order).size!==widgets.length||!arr(s.hidden,x=>widgets.includes(x))||!arr(s.habits,str))return false;
  if(!arr(s.notes,x=>named(x)&&folders.includes(x.cat))||!arr(s.goals,x=>named(x)&&str(x.step)&&cats.includes(x.cat)&&num(x.progress,0,100))||!arr(s.avoid,x=>str(x.name)&&date(x.start))||!arr(s.supps,x=>str(x.name)&&time(x.time))||s.wheel&&(!arr(s.wheel,x=>num(x,1,10))||s.wheel.length!==5))return false;
  return Object.entries(s.days).every(([d,r])=>date(d)&&r&&typeof r==='object'&&!Array.isArray(r)&&(!('wake' in r)||time(r.bed)&&time(r.wake))&&(!('bed' in r)||time(r.bed))&&['steps','reading','mood','energy','focus','fatigue'].every(k=>!(k in r)||num(r[k],0,['steps','reading'].includes(k)?1e8:100))&&(!('epilogue' in r)||num(r.epilogue,0,3))&&(!('ending' in r)||id(r.ending))&&(!('chosen' in r)||id(r.chosen))&&(!('resting' in r)||typeof r.resting==='boolean')
-  &&arr(r.tasks??[],x=>named(x)&&['withPopi','atStep'].every(k=>!(k in x)||typeof x[k]==='boolean')&&['step','stopAt'].every(k=>!(k in x)||str(x[k]))&&
+  &&arr(r.tasks??[],x=>named(x)&&['withPopi','baked','atStep'].every(k=>!(k in x)||typeof x[k]==='boolean')&&['step','stopAt'].every(k=>!(k in x)||str(x[k]))&&
    (!('since' in x)||num(x.since,0,8640000000000000))&&(!('phase' in x)||['working','paused'].includes(x.phase))&&(!('until' in x)||num(x.until,0,8640000000000000))&&(x.time===''||time(x.time))&&num(x.cat,0,4))&&arr(r.supp??[],x=>num(x))&&arr(r.water??[],x=>num(x,0,80))&&arr(r.checks??[],str))
 }
 $('#import').onchange=async e=>{

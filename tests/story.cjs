@@ -24,21 +24,26 @@ function boot(value) {
 
 let x=boot();
 x.run(`
-assert.equal(page,'Popi');assert(main.innerHTML.includes('I told her it was ready.'));
+assert.equal(page,'Popi');assert(main.innerHTML.includes('My first ADHD support group.'));
 assert(!/Day plan|Save for later|Streak|Quick log|Day rings/.test(main.innerHTML));
 assert(dom.aside.innerHTML.includes('ADHD mode'));assert(dom.aside.innerHTML.includes('Widgets'));
 assert(!main.innerHTML.includes('New task'));
-act('pop:page1');assert(main.innerHTML.includes('I have ADHD'));
+act('pop:advance');assert(main.innerHTML.includes('Is this seat taken?'));
+act('pop:back');assert(main.innerHTML.includes('My first ADHD'));
+act('pop:advance');
 `);
 x=boot(x.state());
 x.run(`
-assert(main.innerHTML.includes('I have ADHD'));
-act('pop:page2');assert(main.innerHTML.includes('almost done'));
-act('pop:understand');assert(main.innerHTML.includes('it was just me'));
+assert(main.innerHTML.includes('Is this seat taken?'));
+for(const pose of ['bag','cookie','milo','bowl']){
+ act('pop:advance');assert(main.innerHTML.includes('data-pose="'+pose+'"'));assert(validBackup(S));
+}
+act('pop:understand');assert(main.innerHTML.includes('Oh. You too?'));
+assert(!JSON.stringify(S).includes('understood'));
 submit('literal','  ');assert.equal(daily().tasks.length,0);
 submit('literal','Write <article>, make notes');
 assert.equal(daily().tasks.length,1);assert(main.innerHTML.includes('Write &lt;article&gt;'));
-assert(main.innerHTML.includes('One corner. One small start.'));
+assert(main.innerHTML.includes('Chocolate chips first?'));
 act('pop:tiny'); assert(modal.innerHTML.includes('type the title'));
 modalHandler({step:'Open the draft',stopAt:'One paragraph'});modal.close();refresh();
 assert(main.innerHTML.includes('Left paw. Right paw.'));assert(main.innerHTML.includes('Open the draft'));
@@ -47,9 +52,9 @@ assert.equal(PopiStory.stage(t,t.since+45001),'steady');
 assert.equal(PopiStory.stage(t,t.since+500000),'company');
 assert.equal(t.done,false);assert(validBackup(S));
 assert(main.innerHTML.includes('second-paw'));
-dom['.kitten']={classList:{contains:()=>false}};
+
 act('pop:motion');assert(S.stillPopi);assert(main.innerHTML.includes('kneading still'));
-dom['.kitten'].classList.contains=()=>true;act('pop:motion');assert(!S.stillPopi);
+act('pop:motion');assert(!S.stillPopi);
 assert.equal(t.phase,'working');
 `);
 x=boot(x.state());
@@ -65,15 +70,14 @@ for(const state of ['distracted','big','tired']){
  else act('pop:return');
  assert.equal(t.phase,'working');assert(!t.done);
 }
-act('pop:step');assert(!t.done);assert(main.innerHTML.includes('One corner down'));
+act('pop:step');assert(!t.done);assert(main.innerHTML.includes('One step done'));
 act('pop:next');modalHandler({step:'Type the title',stopAt:''});modal.close();refresh();
 act('pop:pause');assert.equal(t.phase,'paused');
 act('pop:return');assert(main.innerHTML.includes('There you are.'));
-act('pop:done');assert(t.done);assert(main.innerHTML.includes('little paws'));
-act('pop:reveal');assert(main.innerHTML.includes('lumpy corner'));
-act('pop:listen');assert(main.innerHTML.includes('nearly missed'));
-act('pop:close');assert(main.innerHTML.includes('She stayed'));
-
+act('pop:replay');assert(main.innerHTML.includes('Back to my task'));
+act('pop:skip');assert.equal(t.phase,'working');assert.equal(PopiStory.current(daily()),t);
+act('pop:done');assert(t.done);assert(main.innerHTML.includes('See the heart?'));
+act('pop:listen');assert(main.innerHTML.includes('Next time'));
 act('pop:rest');assert(main.innerHTML.includes('We can stop here'));
 `);
 x=boot(x.state());
@@ -98,19 +102,22 @@ act('earlier');act('bring:older:'+yesterday);assert.equal(daily().chosen,'older'
 act('undo');assert.equal(daily(yesterday).tasks.length,1);
 act('pop:new');assert(!main.innerHTML.includes('Call Sam'));assert(validBackup(S));
 `);
-const legacy=JSON.parse(x.state());legacy.view='Widgets';
-assert.equal(boot(JSON.stringify(legacy)).run('page'),'Popi');
+const legacy=JSON.parse(x.state());legacy.view='Widgets';delete legacy.bakeryPage;legacy.storyPage=3;
+assert(boot(JSON.stringify(legacy)).run('main.innerHTML').includes('My first ADHD'));
 assert.equal(boot(JSON.stringify(legacy)).state(),JSON.stringify(legacy));
 let later=boot();
 later.run(`
-act('pop:skip');
-for(const [name,end] of [['A','arrival'],['B','secondDone'],['C','thirdDone'],['D','together']]){
+for(const scene of PopiStory.intro)act('pop:advance');
+assert(main.innerHTML.includes('You remembered the flour'));
+assert(!validBackup({...S,bakeryPage:99}));
+for(const [name,end] of [['A','done'],['B','together']]){
  submit('literal',name);act('pop:start');act('pop:done');
- assert.equal(storyState(daily(),null,historyCount()),end);
+ assert.equal(storyState(daily(),null),end);
+ if(end==='done')act('pop:listen');
  act('pop:new');
 }
 assert(validBackup(S));
-act('pop:replay');assert(main.innerHTML.includes('I told her'));
-act('pop:skip');assert(!main.innerHTML.includes('I told her'));
+act('pop:replay');assert(main.innerHTML.includes('My first ADHD'));
+act('pop:skip');assert(!main.innerHTML.includes('My first ADHD'));
 `);
 console.log('Passed: entry, task steps, poses, support, pause, completion, undo, navigation, previous data and backup checks.');
