@@ -1,87 +1,121 @@
-/* A quiet, warm canvas for Popi. The dashboard keeps its own theme. */
+/* Shared planner shell. Popi is a full-width pane inside the same rail. */
 aside:before,dialog:before{inset:0}
 aside{overflow-x:hidden;scrollbar-width:thin}
-.popi-logo{display:inline-flex;align-items:center;gap:.5em;white-space:nowrap;font-weight:710;letter-spacing:-.05em}
-.popi-logo svg{width:1.42em;height:1.42em;transform:rotate(-16deg);color:#b64d56}
-.brand .popi-logo{display:flex;font-size:1.03em;gap:.35em}
-.brand .popi-logo svg{color:var(--accent)}
-html:has(body.popi){background:#fcf5eb}
-body.popi{
- min-width:0;color-scheme:light;--ink:#402e29;--muted:#715b53;--accent:#983949;--pop:#fffaf3;
- --line:#5d352a28;--edge:#774e4226;--fog:#9f584211;--shade:255 252 247;
- color:var(--ink);background:radial-gradient(ellipse at 18% 56%,#f6dacda8,transparent 41%),radial-gradient(ellipse at 99% 93%,#f8e4d995,transparent 40%),#fcf6ed;
- font-size:16px;line-height:1.45
-}
-.popi #back,.popi aside,.popi #floater{display:none}
-.popi main{min-height:100vh;min-height:100svh;padding:0 clamp(20px,4.5vw,100px);margin:auto;max-width:1780px;display:flex;flex-direction:column}
-.popi button{box-shadow:none}
-.popi button:hover{filter:none}
-.popi :focus-visible{outline:3px solid #99384d;outline-offset:4px}
-.popi #popi-title:focus{outline:none}
-.pop-bar,.pop-name,.pop-menu,.pop-button,.pop-actions,.pop-links,.pop-option,.pop-item{display:flex;align-items:center}
-.pop-bar{justify-content:space-between;gap:1em;margin:0;padding:clamp(20px,4.3vh,54px) 0;text-shadow:none}
-.pop-name{gap:1.1em}.pop-bar .popi-logo{font-size:clamp(21px,1.8vw,32px)}
-.mode-label{border-left:1px solid #66423940;padding-left:1.25em;color:#795e52;font-weight:500;font-size:.94em}
-.pop-menu,.pop-button{justify-content:center;gap:.55em;min-height:48px;background:#fffcf5b8;border:1px solid #9a695447;border-radius:999px;font-weight:560;line-height:1.2;text-align:center;padding:.85em 1.35em;white-space:nowrap}
-.pop-menu{font-size:.94em;min-height:44px}
-.pop-menu:hover,.pop-button:hover{background:#f4e6dc}
-.story{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.12fr);align-items:center;gap:clamp(58px,7.3vw,128px);flex:1;width:min(100%,1060px);padding:2.6em 0 clamp(72px,14vh,175px);margin:0 auto}
-.print{position:relative;justify-self:center;width:min(100%,430px,57vh);min-width:245px;aspect-ratio:1;transform:rotate(-3deg);border-radius:8%;padding:2.35%;background:#fffefb;box-shadow:0 2px 4px #68452f12,0 22px 44px -15px #7443313b,0 0 0 1px #77503f0a}
-.portrait{width:100%;height:100%;border-radius:6.1%;background-color:#ebcbbd;background-image:url('../assets/popi.png');background-size:301% 301%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #4a251716}
-.print:before{content:"";position:absolute;top:-4%;width:34%;height:10%;left:33%;background:repeating-linear-gradient(90deg,#c05d6230 0 8px,transparent 8px 16px),repeating-linear-gradient(#cb616837 0 8px,transparent 8px 16px),#f6cebded;clip-path:polygon(1% 1%,99% 0,98% 16%,100% 34%,98% 50%,100% 70%,98% 85%,100% 100%,0 98%,2% 84%,0 68%,2% 50%,0 35%,2% 16%);transform:rotate(8deg)}
-.print svg{position:absolute;pointer-events:none}
-.hearts{width:23%;right:-10.5%;bottom:-8%;color:#a74552;transform:rotate(-13deg);filter:drop-shadow(1px 1px 0 #fff2e9)}
-.rays{width:14%;left:-6%;top:-6%;color:#ba6740}
-.conversation{font-size:clamp(17px,1.43vw,22px);min-width:0;overflow-wrap:anywhere}
-.speech h1{font-size:clamp(36px,3.45vw,60px);letter-spacing:-.052em;line-height:1.07;font-weight:660;max-width:15em;text-wrap:balance;margin-bottom:.42em}
-.speech p{font-size:1.17em;font-weight:440;color:#634b42;letter-spacing:-.013em;line-height:1.48}
-.popi #literal{margin-top:1.85em;display:flex;border:1px solid #d6beb2;background:#fffefa;border-radius:1.15em;box-shadow:0 5px 16px #57302509;padding:.38em;gap:.35em}
-.popi #literal:focus-within{border-color:#a74c5a;box-shadow:0 0 0 3px #a74c5a21}
-.popi #literal input{flex:1;min-width:0;width:0;outline:none;border:0;background:none;padding:.58em .7em;font-size:1em}
-.popi #literal input::placeholder{color:#836e65;opacity:1}
-#literal .pop-button{border-radius:.86em}
-.pop-button{font-size:.94em;padding:.9em 1.3em}
-.pop-button.solid{background:#973e50;border-color:transparent;color:#fffaf4;box-shadow:inset 0 1px 0 #ffffff20,0 3px 6px #6f20301a}
-.pop-button.solid:hover{background:#7c3042}
-.popi .together{margin:1.28em 0;padding:.15em 0 .15em 1em;border-left:3px solid #cc8790}
-.popi .task-title{display:block;width:100%;font-size:1.13em;font-weight:610;border-radius:.35em;overflow-wrap:anywhere;letter-spacing:-.02em}
-.task-title svg{color:#8e7161;margin-left:.32em}
-.together p{margin:.45em 0 0;color:#644b41;font-size:.97em}.together b{color:#923849;margin-right:.3em}
-.pop-actions,.pop-links{gap:.7em;flex-wrap:wrap}
-.pop-actions{margin-top:1.45em}.pop-links{column-gap:1.3em;row-gap:0}
-.pop-link{font-size:.9em;display:inline-block;color:#7c3c45;margin-top:1.1em;padding:.3em 0;text-decoration:underline;text-underline-offset:.23em;border-radius:.4em}
-.popi dialog{box-shadow:0 18px 70px #502e272b;border-radius:1.6em;font-size:16px;max-height:85svh}
-.popi dialog::backdrop{background:#4d2a2140;backdrop-filter:blur(5px)}
-.popi dialog h2{font-size:1.4em}
-.popi dialog small{font-size:.94em}
-.popi dialog input,.popi dialog select{background:#fffdf9}
-.popi dialog .primary{background:#953b4e;color:#fff}
-.pop-list{display:grid;gap:.42em;margin-top:1em}
-.pop-option{width:100%;padding:.9em;border-radius:.8em;gap:.9em;background:#f5eae0;line-height:1.25}
-.pop-option:hover{background:#efdcd1}
-.pop-option svg:last-child{margin-left:auto}
-.pop-item{gap:.85em;padding:.7em .2em;border-bottom:1px solid var(--line)}
+.brand .popi-logo{display:flex;align-items:center;gap:.42em;white-space:nowrap;font-size:1.03em;font-weight:620;letter-spacing:-.045em}
+.popi-logo svg{width:1.45em;height:1.45em;transform:rotate(-16deg);color:var(--accent)}
+.popi #silk{transform:none;transition:none}
+.popi #floater,.story.pane:after{display:none}
+.popi main{padding-bottom:var(--m)}
+.story.pane{padding:0;isolation:isolate;background-color:rgb(var(--shade)/.74)}
+.story.pane:before{z-index:4}
+.light .story.pane{background-color:#fffdf3d9}
+.window-seat{height:clamp(242px,min(31vw,47vh),520px);position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse 40% 45% at 30% 62%,#ffb098,transparent),radial-gradient(ellipse at 74% 5%,#c488da40,transparent 60%),
+ linear-gradient(#171b45,#543577 31%,#b06ca1 48%,#f7a18a 65%,#6a5289 86%)}
+.valley,.night-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.station-moon{position:absolute;left:18%;top:17%;height:18%;aspect-ratio:1;border-radius:100%;background:#ffedcd;box-shadow:0 0 3px #fffce9,0 0 27px #ffbd92ac,0 0 82px 26px #ffc18d49}
+.night-stars i{position:absolute;width:2px;height:2px;border-radius:100%;background:#fff9dc;box-shadow:0 0 5px #fff7e5}
+.night-stars i:nth-child(5n){width:9px;height:12px;clip-path:polygon(50% 0,62% 39%,100% 50%,62% 61%,50% 100%,38% 62%,0 50%,38% 38%)}
+.sill{position:absolute;bottom:0;left:0;width:100%;height:9%;border-top:1px solid #ffcfaf88;box-shadow:0 -6px 22px #21153140;background:linear-gradient(180deg,#965878,#4e3657 79%,#261830 82%,#492d48)}
+.kitten{--sheet:url('../assets/popi.png');position:absolute;left:50%;bottom:1.5%;height:94%;max-width:86%;aspect-ratio:1;transform:translateX(-50%);filter:drop-shadow(0 .4rem .6rem #1e0b2970)}
+.kitten:before{content:"";position:absolute;bottom:1%;left:6%;width:88%;height:8%;border-radius:50%;background:#190f2cc9;filter:blur(7px)}
+.kitten i,.kitten.kneading:after{position:absolute;inset:0;background-image:var(--sheet);background-size:300% 200%;background-repeat:no-repeat}
+.kitten.listening i{background-position:50% 0}
+.kitten.looking i{background-position:100% 0}
+.kitten.home i{background-position:100% 100%}
+/* Alternate separately drawn paws. Keep the face steady between exposures. */
+.kitten.kneading i:first-child,.kitten.kneading:after{background-position:0 100%}
+.kitten.kneading i.second-paw{background-position:50% 100%;opacity:0}
+.kitten.kneading:after{content:"";mask-image:linear-gradient(black 0 36%,transparent 45%)}
+.kneading:not(.still) i{animation:biscuits 1.24s steps(1,end) infinite!important}
+.kneading:not(.still) .second-paw{animation-delay:-.62s!important}
+@keyframes biscuits{0%,100%{opacity:1}50%{opacity:0}}
+.motion-control{position:absolute;bottom:1rem;right:1rem;padding:.65em 1em;background:#241733b8;color:white;border-color:#ffffff55;backdrop-filter:blur(12px);font-size:.85rem}
+.motion-control:hover{background:#211733}
+.dialogue{padding:clamp(22px,2.15vw,38px) clamp(24px,3vw,54px);display:grid;gap:1.25rem;overflow-wrap:anywhere}
+.words{min-width:0}
+.speaker{display:flex;align-items:center;gap:.6em;font-size:.86rem;color:var(--gold);margin-bottom:.65rem}
+.speaker svg{width:1.35em;height:1.35em}
+#popi-title{font-size:clamp(1.65rem,2.14vw,2.35rem);line-height:1.17;font-weight:535;letter-spacing:-.037em;text-wrap:balance;outline:none}
+#spoken{margin-top:.58rem;font-size:1.2rem;color:var(--muted);font-weight:440;line-height:1.45}
+.pop-actions,.pop-list,.pop-item,.pop-option,.finished-task{display:flex;align-items:center;gap:1rem}
+.pop-actions{flex-wrap:wrap}
+.dialogue .pill,.pop-list .pill{min-height:2.9rem;padding:.6em 1.35em;font-size:1rem;font-weight:540}
+.dialogue .link,.pop-list .link{font-size:1rem;color:var(--muted);padding:.65em .4em}
+.dialogue .link:hover,.pop-list .link:hover{color:var(--ink)}
+.dialogue #literal{max-width:43rem;width:100%;border-radius:2.5rem;gap:.7em}
+.dialogue #literal:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.dialogue #literal input{font-size:1.12rem;width:0;min-width:0}
+.together{border-left:3px solid var(--accent);padding:.05em 0 .05em 1em}
+.task-title{font-size:1.35rem;letter-spacing:-.025em;font-weight:560;overflow-wrap:anywhere;max-width:100%}
+.task-title svg{opacity:.76;margin-left:.35em}
+.together p{margin-top:.35em;color:var(--muted);font-size:1.06rem}.together b{color:var(--ink);margin-right:.4em}
+.finished-task{color:var(--muted);gap:.6em}
+.pop-list{flex-direction:column;align-items:stretch;gap:.7em;margin-top:1.2em}
+.pop-item{padding:.7em .15em;border-bottom:1px solid var(--line)}
 .pop-item .grow{overflow-wrap:anywhere}.pop-item small{display:block}
-.popi summary{padding:.65em 0;color:var(--muted)}
-.popi .toast{max-width:90vw;width:max-content;overflow-wrap:anywhere}
-@media(max-width:900px){
- .story{gap:6vw;grid-template-columns:.85fr 1.15fr}
- .pop-button{padding-inline:1em}
+.pop-option{width:100%;border:1px solid var(--line);border-radius:1.1rem;background:var(--fog);padding:1em;justify-content:space-between}
+.pop-option:hover{border-color:var(--accent)}
+.pop-list summary{padding:.8em 0;color:var(--muted)}
+.toast{width:max-content;max-width:92vw;overflow-wrap:anywhere}
+@media(min-width:1000px) and (max-height:750px){
+ .window-seat{height:40vh;min-height:215px}
+ .dialogue{padding-block:1.45rem;gap:1.1rem}
 }
-@media(max-width:730px){
- .popi main{padding:0 5vw}.pop-bar{padding:20px 0 10px}.pop-name{align-items:flex-start;flex-direction:column;gap:0}
- .mode-label{border:0;padding-left:2.95em;font-size:13px}.pop-menu{font-size:14px;padding:.7em 1em}
- .story{display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,5vh,52px);padding:36px 0 7vh;width:min(100%,450px)}
- .print{width:clamp(174px,32svh,290px);max-width:72vw;min-width:0;padding:1.65%}
- .conversation{width:100%;text-align:center;font-size:17px}
- .speech h1{margin:0 auto .34em;font-size:clamp(29px,7.6vw,38px)}
- .speech p{font-size:1.05em}
- .pop-actions,.pop-links{justify-content:center}.popi .together{text-align:left;margin:1.1em 0}
- .popi #literal,.pop-actions{margin-top:1.25em}
- .popi #literal input{font-size:16px;padding-inline:.45em}
- .popi dialog .duo{grid-template-columns:1fr}
- .popi .pop-link{padding:.65em 0;margin-top:.55em}
+@media(max-width:1039px){
+ body{min-width:0}
+ aside{position:static;display:flex;align-items:center;gap:.25rem;width:auto;margin:1rem;padding:.6rem;overflow-x:auto}
+ .brand{padding:0 .7rem 0 .45rem}.brand .popi-logo{font-size:1em}
+ .nav{width:auto;margin:0;gap:.4rem;padding:.5rem .8rem}
+ main{margin:0;padding:0 1rem 3rem}
+ .head .title{min-width:0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mind .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .week{grid-template-columns:repeat(7,minmax(8rem,1fr));overflow-x:auto;padding-bottom:1rem}
 }
-@media(max-width:365px){
- .popi #literal{display:grid}.popi #literal input{width:100%}.pop-bar .popi-logo{font-size:18px}.mode-label{padding-left:2.5em}
+@media(max-width:760px){
+ aside{margin:.75rem;flex-wrap:wrap;justify-content:center;border-radius:1.5rem;padding:.45rem;gap:.2rem}
+ .brand{width:100%;justify-content:center;padding:.4rem .3rem .6rem}
+ .nav{padding:.55rem .72rem;font-size:.96rem}
+ .nav i{display:none}
+ main{padding:0 .8rem 2rem}
+ .head{flex-wrap:wrap;margin:1.3rem .25rem 1rem;gap:.55rem}
+ .head .title{flex:1}
+ .head .title small{font-size:.85rem}
+ .head h1{font-size:1.85rem}
+ .head .quick{order:3;width:100%}
+ .head .row.right{order:4;width:100%;margin-top:.65rem}
+ .head+.between{flex-wrap:wrap;gap:.9em}
+ .head+.between .row{flex-wrap:wrap}
+ .grid,.top{grid-template-columns:minmax(0,1fr)}
+ .narrow .cell{flex-wrap:wrap}
+ .pane.story{border-radius:1.45rem}
+ .window-seat{height:clamp(185px,32svh,275px)}
+ .station-moon{left:8%;height:14%}
+ .kitten{height:min(90%,62vw)}
+ .dialogue{padding:1.4rem;gap:1.2rem}
+ #popi-title{font-size:1.66rem}
+ #spoken{font-size:1.14rem;line-height:1.4}
+ .dialogue .link,.dialogue .pill{font-size:1.05rem}
+ .dialogue .pill{min-height:44px;padding-inline:1.1rem;white-space:normal}
+ .dialogue .link{padding:.55em .25em}
+ .pop-actions{gap:.3rem .8rem}
+ .motion-control{font-size:0;width:39px;height:39px;border-radius:50%;bottom:.8rem;right:.8rem}
+ .motion-control svg{width:16px;height:16px}
+ dialog input,.quick input,dialog select,.dialogue #literal input{font-size:16px}
+ dialog .duo{grid-template-columns:1fr}
+ .dialogue #literal{padding-left:.85em;gap:.3rem}
+ .mind .grid{gap:.35rem}
+ .tabs .tab{padding:.58em .9em}
+}
+@media(max-width:420px){
+ .nav{font-size:.93rem;padding:.52rem .57rem}
+ .head .title small{display:block;font-size:.78rem}
+ .popi .head .title{flex-basis:10rem}
+ .popi .head .title h1{font-size:1.6rem}
+ .popi .head>.pill{padding:.62em .8em}
+ .popi .head>.pill svg{display:none}
+ .popi .head .row{gap:.25rem}
+ .dialogue #literal .pill{padding-inline:.85rem}
+ .dialogue #literal .pill svg{display:none}
 }

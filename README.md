@@ -2,30 +2,29 @@
 
 [Open Popi Planner](https://kanishkfinds.github.io/life-dashboard/)
 
-Popi is a fluffy ginger kitten with ADHD. She wants to make a nest for her knitted star. She could use some company getting started.
+## The night train
 
-## Work with Popi
+Popi promised a warm bed to a kitten named Miso. The train is on its way. Popi has spent all evening trying to start.
 
-ADHD mode opens by default. Enter one task, then choose **Start together**. Popi fluffs her blanket and brings her star while you work. Her pictures change quietly, with no countdown. A saved task stays open until you mark it done.
+**ADHD mode** opens in the same planner as your widgets. Follow Popi's conversation at your own pace or choose **Go to tasks**. Your place in the story is saved. Use **My tasks → Replay Popi’s story** to hear the opening again.
 
-- **Tiny step** suggests one small action you can edit. A stopping point is optional. **Step done** leaves the main task open.
-- **I need a hand** offers short replies for distraction, overwhelm or tiredness. You can pause without losing your place.
-- **Task done** finishes the story. You can rest with Popi, add another task or undo completion.
-- **Widgets → My tasks** lets you select, edit, schedule or reopen a task. Adding another task keeps unfinished ones here. Use **Earlier tasks** to bring one over from a past day.
-- **Widgets → All widgets** opens the desktop dashboard with quick entry, habit tracking and progress rings. The menu also contains the calendar, goals, notes, coaches and settings. Choose **ADHD mode** in the sidebar to return to Popi.
+- Add a task or choose an existing one in **My tasks**. **Start together** starts a two-frame loop of Popi kneading the blanket. **Pause animation** stops the motion while your task stays active. The animation starts still if your device requests reduced motion.
+- **Tiny step** suggests an editable first action. **Step done** leaves your main task open. Choose **I need a hand** to find a smaller step, pause or get back on track.
+- **Task done** completes the task and advances the story. Follow the first ending to meet Miso. Further tasks bring short follow-up scenes. **Undo completion** reopens the task.
+- Switch to **Widgets** for the dashboard. The same navigation, theme controls and saved data follow you through the week, notes, coaches and goals.
 
 ## Your data
 
-The planner runs in the browser without a server account or shared database. Tasks and progress stay in this browser on this device. Emotional replies are temporary. Unsubmitted drafts disappear on reload. **Widgets → Settings & backup → Export backup** saves a JSON copy. Importing replaces the current local entries and appearance. Version 1 backups and the original browser storage key remain supported.
+The planner runs in the browser without a server account or shared database. Tasks and progress stay in this browser on this device. Emotional replies are temporary. Unsubmitted drafts disappear on reload. **Me → Export backup** saves a JSON copy. Importing replaces the current local entries and appearance. Version 1 backups and the original browser storage key remain supported.
 
-The optional voice input in the widget dashboard may use an online speech service. Popi's responses and suggestions use local rules. The kitten portraits are generated illustrations in a photographic style.
+The optional voice input in the widget dashboard may use an online speech service. Popi's responses and suggestions use local rules. The kitten portraits are generated illustrations arranged in a six-pose sprite sheet.
 
 ## Running and testing
 
 Serve the repository as a static site, or open the local copy of `index.html` with the adjacent `src` and `assets` folders. To make a portable single-file copy, run `node offline.cjs > popi-planner.html`. Different locations may have separate browser storage. Export your data first.
 
 - `src/story.js` contains the story, task transitions and step suggestions.
-- `src/popi.js` and `src/popi.css` handle the companion screen and the nine portraits in `assets/popi.png`.
+- `src/popi.js` and `src/popi.css` handle the companion screen and the six poses in `assets/popi.png`.
 - `src/planner.js` and `src/widgets.css` handle shared data, backups, routing and the widget dashboard.
 - Run `node tests/story.cjs` for the offline state and rendering checks. No dependencies are required.
 
