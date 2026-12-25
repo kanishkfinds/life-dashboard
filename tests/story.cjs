@@ -28,6 +28,7 @@ assert.equal(page,'Popi');assert(main.innerHTML.includes('My first ADHD support 
 assert(!/Day plan|Save for later|Streak|Quick log|Day rings/.test(main.innerHTML));
 assert(dom.aside.innerHTML.includes('ADHD mode'));assert(dom.aside.innerHTML.includes('Widgets'));
 assert(!main.innerHTML.includes('New task'));
+assert(!main.innerHTML.includes('kitten circle'));
 act('pop:advance');assert(main.innerHTML.includes('Is this seat taken?'));
 act('pop:back');assert(main.innerHTML.includes('My first ADHD'));
 act('pop:advance');

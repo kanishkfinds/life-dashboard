@@ -26,7 +26,7 @@ function popiPicture(scene) {
   const freeze=S.stillPopi??reduceMotion();
   const film=(index,cls='')=>'<img class="cell-'+index+' '+cls+'" src="'+sheets[sheet]+'" alt="" draggable="false">';
   return '<div class="window-seat"><div class="exposure" data-pose="'+scene.pose+'" role="img" aria-label="'+esc(scene.alt)+'">'+
-    '<div class="kitten '+scene.pose+(freeze?' still':'')+'">'+film(cell)+(moving?film(1,'second-paw'):'')+'</div></div>'+
+    '<div class="kitten'+(moving?' kneading':'')+(freeze?' still':'')+'">'+film(cell)+(moving?film(1,'second-paw'):'')+'</div></div>'+
     (moving?btn('pop:motion',icon(freeze?'play':'pause')+(freeze?' Animate Popi':' Pause animation'),'mini motion-control',freeze?'Animate Popi':'Pause animation'):'')+
     '</div>';
 }
